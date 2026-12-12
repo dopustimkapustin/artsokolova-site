@@ -412,13 +412,13 @@ footer{margin-top:${u(120)};padding-bottom:${u(20)};display:flex;flex-direction:
   .subnav a{height:28px;padding:0 12px;font-size:11px}
   .top{padding-top:14px}.top-row{margin-bottom:14px}.top-row nav{gap:22px;font-size:13px}
   .top .mail{font-size:13px}
-  .hero{height:auto;min-height:700px;padding:86px 16px 32px}
-  .logo{position:relative;left:0;top:0;width:88%;z-index:3}
-  .intro{position:relative;left:0;top:0;width:100%;margin-top:400px;font-size:15px;z-index:3}
+  .hero{height:auto;display:flex;flex-direction:column;padding:86px 16px 32px}
+  .logo{position:relative;left:0;top:0;order:1;width:100%;max-width:560px;z-index:3}
+  .hero-photo{position:relative;order:2;top:0;left:0;right:0;width:100%;height:auto;aspect-ratio:4/3;margin-top:28px}
+  .touch{position:relative;order:3;left:auto;top:auto;align-self:flex-end;margin:-62px 16px 0 0;width:116px;height:116px}
+  .intro{position:relative;order:4;left:0;top:0;bottom:auto;width:100%;max-width:560px;margin-top:20px;font-size:16px;z-index:3}
   .top .mail{display:none}
-  .hero-photo{top:220px;left:auto;right:0;width:75%;height:340px}
-  .touch{left:56%;top:462px;width:104px;height:104px}
-  .touch span{font-size:16px}
+  .touch span{font-size:18px}
   .ar{height:180vh;margin-top:24px}
   .ar-pin{gap:20px;padding-top:40px}
   .ar-stage{width:100%;height:min(120vw,560px)}
