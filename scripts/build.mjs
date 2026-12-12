@@ -300,7 +300,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .subnav a:hover{border-color:#000}
 .subnav a.on{background:#000;color:#fff;border-color:#000}
 /* hero */
-.hero{position:relative;height:${u(802)}}
+.hero{position:relative;height:${u(802)};width:${u(1440)};margin:0 auto}
 .logo{position:absolute;left:${u(40)};top:${u(109)};width:${u(543)};line-height:0;color:var(--ink)}
 .logo svg{width:100%;height:auto;overflow:visible}
 /* bottom of the intro sits 40px above the bottom of the first screen (or of the hero, whichever is higher) */
@@ -412,7 +412,7 @@ footer{margin-top:${u(120)};padding-bottom:${u(20)};display:flex;flex-direction:
   .subnav a{height:28px;padding:0 12px;font-size:11px}
   .top{padding-top:14px}.top-row{margin-bottom:14px}.top-row nav{gap:22px;font-size:13px}
   .top .mail{font-size:13px}
-  .hero{height:auto;display:flex;flex-direction:column;padding:86px 16px 32px}
+  .hero{width:auto;height:auto;display:flex;flex-direction:column;padding:86px 16px 32px}
   .logo{position:relative;left:0;top:0;order:1;width:100%;max-width:560px;z-index:3}
   .hero-photo{position:relative;order:2;top:0;left:0;right:0;width:100%;height:auto;aspect-ratio:4/3;margin-top:28px}
   .touch{position:relative;order:3;left:auto;top:auto;align-self:flex-end;margin:-62px 16px 0 0;width:116px;height:116px}
