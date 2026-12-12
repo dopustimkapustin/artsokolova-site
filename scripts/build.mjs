@@ -446,7 +446,8 @@ footer{margin-top:${u(120)};padding-bottom:${u(20)};display:flex;flex-direction:
   .row,.row.grid4,.row.pair-right,.row.trio-full,.row.trio-center,.row.row-center,.row.stagger{display:flex;flex-wrap:wrap;gap:28px 12px;justify-content:space-between}
   .row .work{grid-column:auto!important}
   .row.grid4 .work,.row.pair-right .work,.row.trio-center .work,.row.row-center .work{width:calc(50% - 6px)!important}
-  .row.pair-wide .work,.row.single .work,.row.trio-full .work{width:100%;flex:none}
+  .row .work{flex:none!important;max-width:100%}
+  .row.pair-wide .work,.row.single .work,.row.trio-full .work{width:100%!important}
   .row.stagger .work{width:calc(50% - 6px)!important}
   .row.single figcaption{gap:16px}
   .work{gap:10px}
