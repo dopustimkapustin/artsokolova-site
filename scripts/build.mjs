@@ -31,10 +31,10 @@ async function processImage(name) {
   const widths = [...new Set(WIDTHS.filter(w => w < w0).concat(w0 <= 2400 ? [w0] : [2400]))];
   const out = [];
   for (const w of widths) {
-    const fn = `img/${name}-${hash}-${w}.webp`;
+    const fn = `img/${name}-${hash}q78-${w}.webp`;
     const dest = path.join(DIST, fn);
     try { await fs.access(dest); } catch {
-      await sharp(src).rotate().resize({ width: w }).toColourspace('srgb').webp({ quality: 84 }).toFile(dest);
+      await sharp(src).rotate().resize({ width: w }).toColourspace('srgb').webp({ quality: 78, effort: 5 }).toFile(dest);
     }
     out.push({ w, src: fn });
   }
@@ -42,7 +42,7 @@ async function processImage(name) {
   imgCache.set(name, res);
   return res;
 }
-const img = (im, alt, sizes, extra = '') => im ? `<img src="${im.src}" srcset="${im.srcset}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>` : '';
+const img = (im, alt, sizes, extra = '') => im ? `<img src="${im.src}" srcset="${im.srcset}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}" ${/loading=/.test(extra) ? '' : 'loading="lazy" '}decoding="async" ${extra}>` : '';
 
 // ---------- layout logic ----------
 // Each series is split into groups of consecutive works of the same size class
@@ -235,7 +235,7 @@ ${hero ? `<meta property="og:image" content="${hero.large}">` : ''}
     <div class="about-text">
       <h2 class="h">About</h2>
       <div class="about-p">${T.about.split(/\n\s*\n/).map(p => `<p class="reveal">${esc(p)}</p>`).join('')}</div>
-      <div class="btns"><a class="btn" href="${mail}">Get in touch</a>${T.cvUrl ? `<a class="btn" href="${esc(T.cvUrl)}" target="_blank" rel="noopener">Get CV</a>` : ''}</div>
+      <div class="btns"><a class="btn" href="${mail}">Get in touch</a><a class="btn" href="assets/files/Alena_Sokolova_CV.pdf" download="Alena_Sokolova_CV.pdf">Get CV</a></div>
     </div>
   </section>
 
@@ -313,7 +313,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .touch:hover::before{transform:scale(1.1)}
 
 /* AR */
-.ar{position:relative;height:220vh;margin-top:${u(40)}}
+.ar{position:relative;height:170vh;margin-top:${u(40)}}
 .ar-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${u(32)};padding-top:${u(60)}}
 .ar-stage{position:relative;width:${u(1191)};height:${u(560)}}
 .ar-3d{position:absolute;left:50%;top:50%;width:${u(560)};height:${u(560)};transform:translate(-50%,-50%) scale(calc(.85 + .15*var(--c,0)));opacity:var(--c,0)}
@@ -464,11 +464,12 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{const row=el.parentElement
 const ar=document.querySelector('.ar');
 if(ar){const c3=ar.querySelector('.ar-3d'),ifr=ar.querySelector('iframe'),dots=[...ar.querySelectorAll('.ar-dot')],vids=dots.map(d=>d.querySelector('video'));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!ifr.src)ifr.src=matchMedia('(max-width: 900px)').matches?ifr.dataset.srcMobile:ifr.dataset.src;vids.forEach(v=>v.play().catch(()=>{}))}else vids.forEach(v=>v.pause())}),{rootMargin:'300px 0px'}).observe(ar);
+  let near=false,loaded=document.readyState==='complete';const go=()=>{if(near&&loaded&&!ifr.src)ifr.src=matchMedia('(max-width: 900px)').matches?ifr.dataset.srcMobile:ifr.dataset.src};if(!loaded)addEventListener('load',()=>{loaded=true;setTimeout(go,300)});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near=true;go();vids.forEach(v=>v.play().catch(()=>{}))}else vids.forEach(v=>v.pause())}),{rootMargin:'300px 0px'}).observe(ar);
   const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
   let tick=false;function upd(){tick=false;const r=ar.getBoundingClientRect(),vh=innerHeight;const p=reduce?1:cl((vh-r.top)/(r.height));
-    c3.style.setProperty('--c',ease(cl((p-.12)/.25)));
-    dots.forEach((d,i)=>d.style.setProperty('--t',ease(cl((p-.3-i*.07)/.22))))}
+    c3.style.setProperty('--c',ease(cl((p+.05)/.22)));
+    dots.forEach((d,i)=>d.style.setProperty('--t',ease(cl((p-.12-i*.06)/.22))))}
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
 // hover label that follows the cursor (Haus-style)
 const cur=document.querySelector('.cursor');
