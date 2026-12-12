@@ -108,6 +108,7 @@ async function build() {
   await fs.rm(path.join(DIST, 'index.html'), { force: true });
   await fs.mkdir(path.join(DIST, 'img'), { recursive: true });
   await fs.cp(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+  await fs.copyFile(path.join(ROOT, 'assets', 'favicon.ico'), path.join(DIST, 'favicon.ico'));
   const logoSvg = (await fs.readFile(path.join(ROOT, 'assets/svg/logo.svg'), 'utf8')).replace(/preserveAspectRatio="none" overflow="visible" style="display: block;" /, 'role="img" aria-label="Alëna Sokolova" ').replace(/fill="var\(--fill-0, black\)"/g, 'fill="currentColor"');
   const socialSvg = (await fs.readFile(path.join(ROOT, 'assets/svg/instagram.svg'), 'utf8')).replace(/preserveAspectRatio="none" overflow="visible" style="display: block;" /, 'aria-hidden="true" ');
 
@@ -192,7 +193,20 @@ async function build() {
 <link rel="canonical" href="https://artsokolova.com/">
 <meta property="og:title" content="${esc(T.title)}">
 <meta property="og:description" content="${esc(T.metaDescription)}">
-${hero ? `<meta property="og:image" content="${hero.large}">` : ''}
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://artsokolova.com/">
+<meta property="og:site_name" content="Alёna Sokolova">
+<meta property="og:image" content="https://artsokolova.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(T.title)}">
+<meta name="twitter:description" content="${esc(T.metaDescription)}">
+<meta name="twitter:image" content="https://artsokolova.com/assets/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="assets/fonts/PPTelegraf-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/PPWriter-BookItalic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
