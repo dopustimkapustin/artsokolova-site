@@ -313,8 +313,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .touch:hover::before{transform:scale(1.1)}
 
 /* AR */
-.ar{position:relative;height:170vh;margin-top:${u(40)}}
-.ar-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${u(32)};padding-top:${u(60)}}
+.ar{position:relative;margin-top:${u(100)}}
+.ar-pin{position:relative;display:flex;flex-direction:column;align-items:center;gap:${u(32)}}
 .ar-stage{position:relative;width:${u(1191)};height:${u(560)}}
 .ar-3d{position:absolute;left:50%;top:50%;width:${u(560)};height:${u(560)};transform:translate(-50%,-50%) scale(calc(.85 + .15*var(--c,0)));opacity:var(--c,0)}
 .ar-3d iframe{width:100%;height:100%;border:0;display:block}
@@ -328,11 +328,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* WORK label */
 .work-wrap{position:relative}
-.work-head{position:relative;display:flex;justify-content:center;margin-top:${u(150)};pointer-events:none}
+.work-head{position:relative;display:flex;justify-content:center;margin-top:${u(110)};pointer-events:none}
 
 
 /* works */
-.works{position:relative;z-index:1;display:flex;flex-direction:column;gap:${u(160)};margin-top:${u(100)}}
+.works{position:relative;z-index:1;display:flex;flex-direction:column;gap:${u(160)};margin-top:${u(60)}}
 .series{display:flex;flex-direction:column;gap:${u(40)}}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:${u(20)};align-items:start}
 .row.trio-full{display:flex;gap:${u(20)}}
@@ -419,7 +419,7 @@ footer{margin-top:${u(120)};padding-bottom:${u(20)};display:flex;flex-direction:
   .intro{position:relative;order:4;left:0;top:0;bottom:auto;width:100%;max-width:560px;margin-top:20px;font-size:16px;z-index:3}
   .top .mail{display:none}
   .touch span{font-size:18px}
-  .ar{height:180vh;margin-top:24px}
+  .ar{margin-top:48px}
   .ar-pin{gap:20px;padding-top:40px}
   .ar-stage{width:100%;height:min(120vw,560px)}
   .ar-3d{width:78vw;height:78vw}
@@ -467,7 +467,7 @@ if(ar){const c3=ar.querySelector('.ar-3d'),ifr=ar.querySelector('iframe'),dots=[
   let near=false,loaded=document.readyState==='complete';const go=()=>{if(near&&loaded&&!ifr.src)ifr.src=matchMedia('(max-width: 900px)').matches?ifr.dataset.srcMobile:ifr.dataset.src};if(!loaded)addEventListener('load',()=>{loaded=true;setTimeout(go,300)});
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near=true;go();vids.forEach(v=>v.play().catch(()=>{}))}else vids.forEach(v=>v.pause())}),{rootMargin:'300px 0px'}).observe(ar);
   const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
-  let tick=false;function upd(){tick=false;const r=ar.getBoundingClientRect(),vh=innerHeight;const p=reduce?1:cl((vh-r.top)/(r.height));
+  let tick=false;function upd(){tick=false;const r=ar.getBoundingClientRect(),vh=innerHeight;const p=reduce?1:cl((vh-r.top)/(vh*1.1));
     c3.style.setProperty('--c',ease(cl((p+.05)/.22)));
     dots.forEach((d,i)=>d.style.setProperty('--t',ease(cl((p-.12-i*.06)/.22))))}
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
