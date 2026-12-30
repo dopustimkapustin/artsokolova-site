@@ -304,6 +304,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* header */
 .top{position:fixed;inset:0 0 auto;z-index:30;background:#fff;padding-top:${u(20)}}
+.top{transform:translateY(0);transition:transform .45s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.top.hide{transform:translateY(var(--hide,-100%))}
+@media (prefers-reduced-motion: reduce){.top{transition:none}}
 .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:${u(20)}}
 .top-row nav{display:flex;gap:${u(44)};font-size:${u(15)};line-height:1.35;text-transform:uppercase}
 .top-row nav a,.top .mail{transition:opacity .18s}.top-row nav a:hover,.top .mail:hover{opacity:.45;color:inherit}
@@ -424,6 +427,7 @@ footer{margin-top:${u(120)};padding-bottom:${u(20)};display:flex;flex-direction:
   .h{font-size:28px}
   .subnav{overflow-x:auto;scrollbar-width:none;padding:8px 16px 0;width:100%;gap:5px}.subnav::-webkit-scrollbar{display:none}
   .subnav a{height:28px;padding:0 12px;font-size:11px}
+  html{scroll-padding-top:100px}
   .top{padding-top:14px}.top-row{margin-bottom:14px}.top-row nav{gap:22px;font-size:13px}
   .top .mail{font-size:13px}
   .hero{width:auto;height:auto;display:flex;flex-direction:column;padding:86px 16px 32px}
@@ -492,6 +496,23 @@ if(cur&&matchMedia('(hover: hover) and (pointer: fine)').matches){let x=0,y=0,cx
   addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(move)},{passive:true});
   function move(){cx+=(x-cx)*.25;cy+=(y-cy)*.25;cur.style.left=cx+'px';cur.style.top=cy+'px';raf=(Math.abs(x-cx)+Math.abs(y-cy)>.5)?requestAnimationFrame(move):0}
   document.querySelectorAll('.pic').forEach(p=>{p.addEventListener('mouseenter',e=>{cx=x=e.clientX;cy=y=e.clientY;move();cur.classList.add('on')});p.addEventListener('mouseleave',()=>cur.classList.remove('on'))})}
+// header: hides on scroll down, returns on scroll up
+(()=>{const h=document.querySelector('.top');if(!h)return;const sn=h.querySelector('.subnav');
+  let last=Math.max(0,scrollY),hidden=false,lock=0,focus=false,raf=0;
+  const setOff=()=>{const extra=h.classList.contains('sub-on')&&sn?sn.offsetHeight:0;h.style.setProperty('--hide',-(h.offsetHeight+extra+2)+'px')};
+  const set=v=>{if(v)setOff();if(v===hidden)return;hidden=v;h.classList.toggle('hide',v)};
+  const menuOpen=()=>document.body.classList.contains('menu-open')||!!h.querySelector('[aria-expanded="true"]');
+  function upd(){raf=0;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    if(y<0||y>max+1)return; // iOS rubber-band at the edges
+    if(lock){if(Date.now()<lock){lock=Math.max(lock,Date.now()+200);set(false);last=y;return}lock=0}
+    if(focus||menuOpen()||y<=90){set(false);last=y;return}
+    const dy=y-last;if(Math.abs(dy)<8)return;set(dy>0);last=y}
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  h.addEventListener('focusin',()=>{focus=true;set(false)});
+  h.addEventListener('focusout',e=>{if(!h.contains(e.relatedTarget))focus=false});
+  const pin=()=>{lock=Date.now()+700;set(false)};
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href^="#"]'))pin()},true);
+  addEventListener('hashchange',pin);addEventListener('resize',()=>{if(hidden)setOff()})})();
 // series sub menu: visible inside WORK, highlights the current series
 const top=document.querySelector('.top'),works=document.querySelector('.works'),links=[...document.querySelectorAll('.subnav a')],secs=links.map(a=>document.getElementById(a.dataset.s));
 if(works&&links.length){let t2=false;function sub(){t2=false;const vh=innerHeight,r=works.getBoundingClientRect();const on=r.top<vh*0.5&&r.bottom>vh*0.3;top.classList.toggle('sub-on',on);let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*0.45)cur=i});links.forEach((a,i)=>a.classList.toggle('on',on&&i===cur));if(on){const a=links[cur];const nav=a.parentElement;if(nav.scrollWidth>nav.clientWidth){const l=a.offsetLeft-16;if(l<nav.scrollLeft||a.offsetLeft+a.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:l,behavior:'smooth'})}}}
